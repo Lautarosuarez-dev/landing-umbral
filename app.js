@@ -37,19 +37,71 @@ render();
 // Formulario. Todavía no está conectado a ningún servicio: ver README.
 const form = document.getElementById('form');
 const status = document.getElementById('status');
+const enviar = document.getElementById('enviar');
+
+// Dominios mal tipeados que se ven seguido.
+const TIPEOS = {
+  'gmail.con': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmial.com': 'gmail.com',
+  'gmai.com': 'gmail.com', 'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com',
+  'outlok.com': 'outlook.com', 'yaho.com': 'yahoo.com'
+};
+
+function revisar(campo) {
+  const valor = campo.value.trim();
+  if (!valor) return campo.required ? 'Completá este campo.' : '';
+
+  if (campo.type === 'email') {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor)) return 'Revisá el email: le falta algo.';
+    const dominio = valor.split('@')[1].toLowerCase();
+    if (TIPEOS[dominio]) return `¿Quisiste escribir @${TIPEOS[dominio]}?`;
+  }
+  if (campo.id === 'tienda' && valor.length < 4) return 'Poné la dirección de tu tienda.';
+  return '';
+}
+
+function pintar(campo) {
+  const error = revisar(campo);
+  const caja = document.getElementById('err-' + campo.id);
+  if (caja) caja.textContent = error;
+  campo.closest('.form__row').toggleAttribute('data-mal', Boolean(error));
+  campo.setAttribute('aria-invalid', error ? 'true' : 'false');
+  return !error;
+}
+
+const campos = [...form.querySelectorAll('input')];
+campos.forEach(campo => {
+  // Avisamos al salir del campo, no mientras escribe.
+  campo.addEventListener('blur', () => pintar(campo));
+  // Si ya estaba marcado, lo limpiamos apenas lo corrige.
+  campo.addEventListener('input', () => {
+    if (campo.closest('.form__row').hasAttribute('data-mal')) pintar(campo);
+  });
+});
 
 form.addEventListener('submit', event => {
   event.preventDefault();
 
-  const faltan = [...form.querySelectorAll('[required]')].filter(campo => !campo.value.trim());
-  if (faltan.length) {
+  const malos = campos.filter(campo => !pintar(campo));
+  if (malos.length) {
     status.removeAttribute('data-ok');
-    status.textContent = 'Completá nombre, tienda y email para poder responderte.';
-    faltan[0].focus();
+    status.textContent = malos.length === 1
+      ? 'Falta corregir un campo.'
+      : `Faltan corregir ${malos.length} campos.`;
+    malos[0].focus();
     return;
   }
 
-  status.setAttribute('data-ok', '');
-  status.textContent = 'Pedido tomado. Te escribimos a ' + form.email.value + ' en 48 horas hábiles.';
-  form.querySelector('button').disabled = true;
+  enviar.setAttribute('aria-busy', 'true');
+  enviar.disabled = true;
+  enviar.textContent = 'Enviando…';
+  status.removeAttribute('data-ok');
+  status.textContent = '';
+
+  // Acá iría el envío real. Ver README.
+  setTimeout(() => {
+    enviar.textContent = 'Pedido enviado';
+    enviar.removeAttribute('aria-busy');
+    status.setAttribute('data-ok', '');
+    status.textContent = 'Listo. Te escribimos a ' + form.email.value.trim() + ' en 48 horas hábiles.';
+  }, 700);
 });

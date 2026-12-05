@@ -44,7 +44,7 @@
         qué presupuesto mover, qué está roto en la medición. Diez días hábiles. Sin contrato
         de permanencia.
       </p>
-      <a class="button" href="#pedir">Pedir la auditoría</a>
+      <a class="button" href="#pedir">Pedir mi auditoría</a>
       <p class="hero__fine">Trabajamos con cuentas que invierten desde $800.000 por mes.</p>
     </div>
 
@@ -107,6 +107,28 @@
     </ol>
   </section>
 
+  <section class="block" id="objeciones">
+    <h2 class="block__title">Lo que todos preguntan antes de decir que sí</h2>
+    <dl class="faq">
+      <div>
+        <dt>¿Cuánto sale?</dt>
+        <dd>Depende del volumen de la cuenta y de cuántas campañas haya que revisar. Te pasamos el número exacto cuando vemos el tamaño, antes de que te comprometas a nada. Si no cerrás, no pagás nada por la cotización.</dd>
+      </div>
+      <div>
+        <dt>¿Y si no encuentran nada?</dt>
+        <dd>Pasa, y te lo decimos. Si tu cuenta ya está bien armada, el documento te lo dice con los números que lo respaldan, y eso también vale: dejás de buscar el problema donde no está.</dd>
+      </div>
+      <div>
+        <dt>¿Qué acceso necesitan a mi cuenta?</dt>
+        <dd>Lectura y nada más, desde el Administrador comercial. No podemos pausar, editar ni gastar. Se lo sacás cuando termina la auditoría, con dos clics.</dd>
+      </div>
+      <div>
+        <dt>¿Tengo que contratarlos después?</dt>
+        <dd>No. La auditoría se paga sola y el documento es tuyo. Si querés que lo ejecutemos nosotros, hablamos; si se lo pasás a tu equipo o a tu agencia, también está bien.</dd>
+      </div>
+    </dl>
+  </section>
+
   <section class="block" id="entregamos">
     <h2 class="block__title">Qué te queda en la mano</h2>
     <div class="deliver">
@@ -134,19 +156,25 @@
 
     <form class="form" id="form" novalidate>
       <div class="form__row">
-        <label for="nombre">Nombre</label>
-        <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+        <label for="nombre">Tu nombre</label>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" required
+               aria-describedby="err-nombre">
+        <p class="form__error" id="err-nombre"></p>
       </div>
       <div class="form__row">
         <label for="tienda">Tu tienda</label>
-        <input type="text" id="tienda" name="tienda" placeholder="mitienda.com.ar" required>
+        <input type="text" id="tienda" name="tienda" placeholder="mitienda.com.ar" required
+               autocomplete="url" aria-describedby="err-tienda">
+        <p class="form__error" id="err-tienda"></p>
       </div>
       <div class="form__row">
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" autocomplete="email" required>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email"
+               required aria-describedby="err-email">
+        <p class="form__error" id="err-email"></p>
       </div>
       <div class="form__row">
-        <label for="inversion">Inversión mensual aproximada</label>
+        <label for="inversion">Inversión mensual</label>
         <select id="inversion" name="inversion">
           <option>Menos de $800.000</option>
           <option selected>$800.000 a $2.000.000</option>
@@ -154,11 +182,22 @@
           <option>Más de $5.000.000</option>
         </select>
       </div>
-      <div class="form__row form__row--wide">
-        <label for="contexto">Qué te preocupa de la cuenta</label>
-        <textarea id="contexto" name="contexto" rows="3" placeholder="El ROAS se cayó en octubre y no sabemos por qué."></textarea>
-      </div>
-      <button class="button button--solid" type="submit">Enviar el pedido</button>
+
+      <details class="form__more">
+        <summary>Contanos qué te preocupa de la cuenta (opcional)</summary>
+        <label class="form__sr" for="contexto">Qué te preocupa de la cuenta</label>
+        <textarea id="contexto" name="contexto" rows="3"
+                  placeholder="El ROAS se cayó en octubre y no sabemos por qué."></textarea>
+      </details>
+
+      <button class="button button--solid" type="submit" id="enviar">Pedir mi auditoría</button>
+
+      <ul class="form__trust">
+        <li>Acceso de lectura solamente: no podemos tocar tu cuenta</li>
+        <li>Respuesta en 48 horas hábiles</li>
+        <li>Sin contrato de permanencia</li>
+      </ul>
+
       <p class="form__status" id="status" role="status"></p>
     </form>
   </section>
