@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbral — auditoría de Meta Ads para e-commerce</title>
+<meta name="description" content="Auditamos tu cuenta de Meta Ads y te decimos qué apagar, qué escalar y qué está roto en la medición. Diez días hábiles, sin contrato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#top">Umbral</a>
+  <p class="bar__note">Auditoría de Meta Ads · Córdoba, Argentina</p>
+  <a class="bar__cta" href="#pedir">Pedir auditoría</a>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero__words">
+      <h1 class="hero__title">
+        <span>Pagás</span>
+        <span>todos los días</span>
+        <span>por anuncios</span>
+        <span class="hero__title--dim">que ya dejaron</span>
+        <span class="hero__title--dim">de funcionar.</span>
+      </h1>
+      <p class="hero__lead">
+        Revisamos tu cuenta entera y te entregamos una lista de decisiones: qué apagar hoy,
+        qué presupuesto mover, qué está roto en la medición. Diez días hábiles. Sin contrato
+        de permanencia.
+      </p>
+      <a class="button" href="#pedir">Pedir la auditoría</a>
+      <p class="hero__fine">Trabajamos con cuentas que invierten desde $800.000 por mes.</p>
+    </div>
+
+    <aside class="calc" aria-labelledby="calc-title">
+      <h2 class="calc__title" id="calc-title">Lo que cuesta no mirar</h2>
+
+      <div class="calc__field">
+        <label for="spend">Invertís por mes</label>
+        <output id="spend-out" for="spend">$1.500.000</output>
+        <input type="range" id="spend" min="400000" max="8000000" step="100000" value="1500000">
+      </div>
+
+      <div class="calc__field">
+        <label for="roas">Tu ROAS de hoy</label>
+        <output id="roas-out" for="roas">1,8×</output>
+        <input type="range" id="roas" min="0.4" max="4" step="0.1" value="1.8">
+      </div>
+
+      <p class="calc__result" aria-live="polite">
+        <span class="calc__figure" id="gap">$26.100.000</span>
+        <span class="calc__caption" id="gap-caption">de facturación que queda sobre la mesa en doce meses si llevás esa cuenta a ROAS 3.</span>
+      </p>
+      <p class="calc__fine">Cuenta simple: inversión × (3 − tu ROAS) × 12. Mové las barras con tus números.</p>
+    </aside>
+  </section>
+
+  <section class="block" id="revisamos">
+    <h2 class="block__title">Qué abrimos</h2>
+    <ul class="checks">
+      <li><h3>Estructura de campañas</h3><p>Cuántos conjuntos compiten entre sí por la misma audiencia y se encarecen solos.</p></li>
+      <li><h3>Fatiga de creativos</h3><p>Qué anuncios siguen gastando después de que su frecuencia los dejó sin efecto.</p></li>
+      <li><h3>Medición</h3><p>Pixel, API de conversiones y eventos duplicados. Si mide mal, todo lo demás es opinión.</p></li>
+      <li><h3>Atribución</h3><p>Qué ventas se está adjudicando Meta que ya tenías igual, sin el anuncio.</p></li>
+      <li><h3>Audiencias</h3><p>Solapamientos, exclusiones que faltan y retargeting que le habla a quien ya compró.</p></li>
+      <li><h3>Presupuesto</h3><p>Dónde está el techo real de cada campaña y qué pasa si subís 20%.</p></li>
+    </ul>
+  </section>
+
+  <section class="block block--steps" id="como">
+    <h2 class="block__title">Cómo es el proceso</h2>
+    <ol class="steps">
+      <li>
+        <span class="steps__n">1</span>
+        <h3>Nos das acceso de lectura</h3>
+        <p>Administrador comercial, lectura nada más. No tocamos la cuenta ni pausamos nada sin avisarte.</p>
+        <span class="steps__when">Día 1</span>
+      </li>
+      <li>
+        <span class="steps__n">2</span>
+        <h3>Revisamos a mano</h3>
+        <p>Noventa días de historial, campaña por campaña, y una verificación técnica de la medición.</p>
+        <span class="steps__when">Días 2 a 8</span>
+      </li>
+      <li>
+        <span class="steps__n">3</span>
+        <h3>Te lo explicamos en una llamada</h3>
+        <p>Una hora, grabada, con el documento abierto. Te queda el documento aunque no sigas con nosotros.</p>
+        <span class="steps__when">Día 10</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block" id="entregamos">
+    <h2 class="block__title">Qué te queda en la mano</h2>
+    <div class="deliver">
+      <div>
+        <h3>Un documento de decisiones</h3>
+        <p>No un informe de métricas. Una lista de qué hacer, ordenada por lo que más mueve la aguja, con el número que justifica cada cosa.</p>
+      </div>
+      <div>
+        <h3>El detalle técnico de la medición</h3>
+        <p>Qué eventos llegan mal, qué hay que corregir y en qué orden. Sirve para pasárselo a quien te maneja la tienda.</p>
+      </div>
+      <div>
+        <h3>La grabación de la llamada</h3>
+        <p>Para que lo vea tu socio, tu equipo o la agencia que tengas, sin que se lo cuentes de nuevo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ask" id="pedir">
+    <div class="ask__words">
+      <h2 class="ask__title">Pedí la auditoría</h2>
+      <p>Te respondemos en 48 horas hábiles con disponibilidad y precio. Si tu cuenta no está
+      para una auditoría todavía, te lo decimos y te ahorramos la llamada.</p>
+    </div>
+
+    <form class="form" id="form" novalidate>
+      <div class="form__row">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+      </div>
+      <div class="form__row">
+        <label for="tienda">Tu tienda</label>
+        <input type="text" id="tienda" name="tienda" placeholder="mitienda.com.ar" required>
+      </div>
+      <div class="form__row">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <div class="form__row">
+        <label for="inversion">Inversión mensual aproximada</label>
+        <select id="inversion" name="inversion">
+          <option>Menos de $800.000</option>
+          <option selected>$800.000 a $2.000.000</option>
+          <option>$2.000.000 a $5.000.000</option>
+          <option>Más de $5.000.000</option>
+        </select>
+      </div>
+      <div class="form__row form__row--wide">
+        <label for="contexto">Qué te preocupa de la cuenta</label>
+        <textarea id="contexto" name="contexto" rows="3" placeholder="El ROAS se cayó en octubre y no sabemos por qué."></textarea>
+      </div>
+      <button class="button button--solid" type="submit">Enviar el pedido</button>
+      <p class="form__status" id="status" role="status"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot__brand">Umbral</p>
+  <p>Auditoría de Meta Ads para e-commerce. Córdoba, Argentina.</p>
+  <p><a href="mailto:hola@umbral.example">hola@umbral.example</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
