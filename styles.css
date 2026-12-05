@@ -65,11 +65,12 @@ img{max-width:100%}
 /* ---------- hero ---------- */
 .hero{
   display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:clamp(2rem,5vw,5rem);
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(2rem,4vw,4.5rem);
   align-items:start;
-  padding:clamp(3rem,7vw,6.5rem) clamp(1.25rem,5vw,4.5rem) clamp(3.5rem,6vw,6rem);
+  padding:clamp(3rem,7vw,6.5rem) 0 clamp(3.5rem,6vw,6rem) clamp(1.25rem,5vw,4.5rem);
 }
+.hero__words{max-width:34em}
 .hero__title{
   font-size:clamp(2.6rem,1.4rem + 5.4vw,5.1rem);
   font-variation-settings:"wdth" 112,"wght" 830;
@@ -85,7 +86,7 @@ img{max-width:100%}
 .calc{
   background:var(--navy);
   color:var(--bone);
-  padding:clamp(1.5rem,2.6vw,2.4rem);
+  padding:clamp(1.6rem,2.8vw,2.6rem) clamp(1.5rem,5vw,4.5rem) clamp(2rem,3.2vw,3rem) clamp(1.6rem,2.8vw,2.6rem);
   position:sticky;
   top:1.5rem;
 }
@@ -216,7 +217,8 @@ img{max-width:100%}
 /* ---------- angosto ---------- */
 @media (max-width:62rem){
   .hero,.ask{grid-template-columns:1fr}
-  .calc{position:static}
+  .hero{padding-right:clamp(1.25rem,5vw,4.5rem)}
+  .calc{position:static;padding:clamp(1.5rem,4vw,2.2rem)}
   .steps li{grid-template-columns:3.2rem 1fr;gap:0 1rem}
   .steps__when{grid-column:2;text-align:left;margin-top:.8rem}
 }
