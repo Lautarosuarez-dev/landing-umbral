@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Umbral">
+  <rect width="32" height="32" fill="#0a1f3c"/>
+  <!-- el umbral: dos jambas y un dintel -->
+  <path d="M7 27V8h18v19" fill="none" stroke="#e9ebe6" stroke-width="4"/>
+  <!-- lo que entra por la puerta -->
+  <rect x="13.5" y="16" width="5" height="11" fill="#e6007e"/>
+</svg>

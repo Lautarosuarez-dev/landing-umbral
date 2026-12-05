@@ -12,6 +12,7 @@ de relleno: no existe esa empresa. Reemplazá el contenido antes de publicarla.
 | `index.html` | La estructura y todo el texto de la página |
 | `styles.css` | Colores, tipografía y maquetado (variables arriba, en `:root`) |
 | `app.js` | La calculadora del hero y la validación del formulario |
+| `favicon.svg` | El ícono de la pestaña |
 
 ## Pendiente antes de usarla en serio
 
@@ -19,7 +20,8 @@ de relleno: no existe esa empresa. Reemplazá el contenido antes de publicarla.
   termina. Para que llegue a algún lado hay que conectarlo a un servicio de formularios
   (Formspree, Netlify Forms, Google Forms) o a un backend propio.
 - Cambiar textos, nombre, mail de contacto y el rubro.
-- Agregar una imagen de Open Graph si se va a compartir por WhatsApp o redes.
+- Agregar una imagen de Open Graph (`og:image`, 1200×630 px). Sin ella la tarjeta
+  que arma WhatsApp o X muestra título y descripción, pero no imagen.
 
 ## La calculadora
 
